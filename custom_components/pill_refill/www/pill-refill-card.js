@@ -2,7 +2,7 @@
 (() => {
   const DOMAIN = "pill_refill";
   const CARD_TYPE = "pill-refill-card";
-  const VERSION = "0.2.0";
+  const VERSION = "0.2.1";
   const CRITICAL_DAYS = 3;
   const SHOW_MODES = new Set(["all", "due", "due_or_ordered"]);
 
