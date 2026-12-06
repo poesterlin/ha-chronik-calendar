@@ -1,0 +1,19 @@
+{
+  "entity": {
+    "binary_sensor": { "reorder_needed": { "default": "mdi:pill-off", "state": { "on": "mdi:cart-alert" } } },
+    "button": { "add_pack": { "default": "mdi:package-variant-plus" } },
+    "calendar": { "calendar": { "default": "mdi:calendar-clock" } },
+    "number": { "pills_on_hand": { "default": "mdi:pill-multiple" } },
+    "sensor": {
+      "days_left": { "default": "mdi:timer-sand" },
+      "run_out_date": { "default": "mdi:calendar-remove" },
+      "reorder_date": { "default": "mdi:calendar-alert" },
+      "daily_usage": { "default": "mdi:pill" }
+    },
+    "switch": { "ordered": { "default": "mdi:truck-delivery-outline", "state": { "on": "mdi:truck-delivery" } } }
+  },
+  "services": {
+    "add_pills": { "service": "mdi:package-variant-plus" },
+    "set_stock": { "service": "mdi:counter" }
+  }
+}

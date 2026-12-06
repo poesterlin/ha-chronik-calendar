@@ -1,0 +1,204 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Medikament hinzufügen",
+        "description": "Schritt 1 von 2: was du nimmst und wie viel du hast.",
+        "data": {
+          "name": "Name des Medikaments",
+          "pattern": "Wie oft",
+          "pills_per_dose": "Tabletten pro Einnahme",
+          "initial_stock": "Aktueller Vorrat",
+          "pack_size": "Tabletten pro Packung"
+        },
+        "data_description": {
+          "name": "Zum Beispiel Mesalazin 500 mg.",
+          "pills_per_dose": "0,5 für eine halbe Tablette.",
+          "initial_stock": "Zähle, was du gerade hast. Du kannst es später korrigieren.",
+          "pack_size": "So viel bringt eine Nachlieferung. Wird vom Knopf „Erhalten“ verwendet."
+        }
+      },
+      "custom": {
+        "title": "Eigener Rhythmus",
+        "description": "N Einnahmen alle M Tage, z. B. 3 Einnahmen alle 2 Tage.",
+        "data": {
+          "custom_doses": "Einnahmen (N)",
+          "custom_every_days": "Alle (M) Tage"
+        }
+      },
+      "reminders": {
+        "title": "Erinnerungen",
+        "description": "Schritt 2 von 2: wann du ans Bestellen von {name} erinnert wirst.",
+        "data": {
+          "reminder_days": "Erinnern, bevor der Vorrat ausgeht",
+          "reminder_time": "Um",
+          "notify_services": "An Handys senden",
+          "persistent_notification": "In der Benachrichtigungsleiste von Home Assistant anzeigen",
+          "clearable_notification": "Als Clearable Notification anzeigen"
+        },
+        "data_description": {
+          "reminder_days": "Der früheste Wert ist dein Bestelldatum. Ab dem letzten Wert wirst du täglich erinnert. Tippe eine Zahl für eigene Werte.",
+          "notify_services": "Benachrichtigungsaktionen, z. B. deine Companion-App. Leer lassen für keine.",
+          "clearable_notification": "Erscheint am Bestelldatum, wird dringlicher, je knapper der Vorrat ist, und verschwindet nach dem Bestellen oder Auffüllen."
+        }
+      }
+    },
+    "error": {
+      "invalid_reminder_days": "Wähle mindestens einen Tag zwischen 0 und 120."
+    },
+    "abort": {
+      "already_configured": "Dieses Medikament ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Rhythmus",
+        "description": "Schritt 1 von 2: wie oft du es nimmst. Den Vorrat änderst du auf der Geräteseite oder in der Karte.",
+        "data": {
+          "pattern": "Wie oft",
+          "pills_per_dose": "Tabletten pro Einnahme",
+          "pack_size": "Tabletten pro Packung"
+        },
+        "data_description": {
+          "pills_per_dose": "0,5 für eine halbe Tablette."
+        }
+      },
+      "custom": {
+        "title": "Eigener Rhythmus",
+        "description": "N Einnahmen alle M Tage, z. B. 3 Einnahmen alle 2 Tage.",
+        "data": {
+          "custom_doses": "Einnahmen (N)",
+          "custom_every_days": "Alle (M) Tage"
+        }
+      },
+      "reminders": {
+        "title": "Erinnerungen",
+        "description": "Schritt 2 von 2: wann und wo du erinnert wirst.",
+        "data": {
+          "reminder_days": "Erinnern, bevor der Vorrat ausgeht",
+          "reminder_time": "Um",
+          "notify_services": "An Handys senden",
+          "persistent_notification": "In der Benachrichtigungsleiste von Home Assistant anzeigen",
+          "clearable_notification": "Als Clearable Notification anzeigen"
+        },
+        "data_description": {
+          "reminder_days": "Der früheste Wert ist dein Bestelldatum. Ab dem letzten Wert wirst du täglich erinnert. Tippe eine Zahl für eigene Werte.",
+          "notify_services": "Benachrichtigungsaktionen, z. B. deine Companion-App. Leer lassen für keine.",
+          "clearable_notification": "Erscheint am Bestelldatum, wird dringlicher, je knapper der Vorrat ist, und verschwindet nach dem Bestellen oder Auffüllen."
+        }
+      }
+    },
+    "error": {
+      "invalid_reminder_days": "Wähle mindestens einen Tag zwischen 0 und 120."
+    }
+  },
+  "selector": {
+    "pattern": {
+      "options": {
+        "once_daily": "Einmal täglich",
+        "twice_daily": "Zweimal täglich",
+        "three_times_daily": "Dreimal täglich",
+        "four_times_daily": "Viermal täglich",
+        "every_other_day": "Jeden zweiten Tag",
+        "every_third_day": "Jeden dritten Tag",
+        "twice_weekly": "Zweimal pro Woche",
+        "weekly": "Einmal pro Woche",
+        "custom": "Eigener Rhythmus (N Einnahmen alle M Tage)"
+      }
+    },
+    "reminder_days": {
+      "options": {
+        "30": "30 Tage vorher",
+        "21": "3 Wochen vorher",
+        "14": "2 Wochen vorher",
+        "10": "10 Tage vorher",
+        "7": "1 Woche vorher",
+        "5": "5 Tage vorher",
+        "3": "3 Tage vorher",
+        "2": "2 Tage vorher",
+        "1": "1 Tag vorher",
+        "0": "Am Tag, an dem er ausgeht"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "reorder_needed": {
+        "name": "Nachbestellen"
+      }
+    },
+    "button": {
+      "add_pack": {
+        "name": "Packung erhalten ({pack_size} Tabletten)"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Nachschub"
+      }
+    },
+    "number": {
+      "pills_on_hand": {
+        "name": "Vorrat"
+      }
+    },
+    "sensor": {
+      "days_left": {
+        "name": "Reicht noch"
+      },
+      "run_out_date": {
+        "name": "Aufgebraucht am"
+      },
+      "reorder_date": {
+        "name": "Bestelldatum"
+      },
+      "daily_usage": {
+        "name": "Tagesverbrauch"
+      }
+    },
+    "switch": {
+      "ordered": {
+        "name": "Nachschub bestellt"
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_entry": {
+      "message": "Kein Medikament mit dieser Config-Entry-ID."
+    },
+    "entry_not_loaded": {
+      "message": "Dieses Medikament ist nicht geladen."
+    }
+  },
+  "services": {
+    "add_pills": {
+      "name": "Tabletten hinzufügen",
+      "description": "Nachschub (z. B. 100 neue Tabletten) zum Vorrat hinzufügen und Erinnerungen beenden.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Medikament",
+          "description": "Das aufzufüllende Medikament."
+        },
+        "pills": {
+          "name": "Tabletten",
+          "description": "Anzahl hinzuzufügender Tabletten."
+        }
+      }
+    },
+    "set_stock": {
+      "name": "Vorrat setzen",
+      "description": "Genaue Anzahl vorhandener Tabletten setzen, z. B. nach dem Zählen.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Medikament",
+          "description": "Das zu korrigierende Medikament."
+        },
+        "pills": {
+          "name": "Tabletten",
+          "description": "Aktuell vorhandene Tabletten."
+        }
+      }
+    }
+  }
+}

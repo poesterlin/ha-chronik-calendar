@@ -1,0 +1,204 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a medication",
+        "description": "Step 1 of 2: what you take and how much you have.",
+        "data": {
+          "name": "Medication name",
+          "pattern": "How often",
+          "pills_per_dose": "Pills per dose",
+          "initial_stock": "Pills on hand now",
+          "pack_size": "Pills per pack"
+        },
+        "data_description": {
+          "name": "For example Mesalazin 500 mg.",
+          "pills_per_dose": "Use 0.5 for half a tablet.",
+          "initial_stock": "Count what you have right now. You can correct it later.",
+          "pack_size": "What one refill adds. Used by the Received button."
+        }
+      },
+      "custom": {
+        "title": "Custom schedule",
+        "description": "Take N doses every M days, e.g. 3 doses every 2 days.",
+        "data": {
+          "custom_doses": "Doses (N)",
+          "custom_every_days": "Every (M) days"
+        }
+      },
+      "reminders": {
+        "title": "Reminders",
+        "description": "Step 2 of 2: when to remind you to order {name}.",
+        "data": {
+          "reminder_days": "Remind me before running out",
+          "reminder_time": "At",
+          "notify_services": "Send to phones",
+          "persistent_notification": "Show in the Home Assistant notification drawer",
+          "clearable_notification": "Show as a clearable notification"
+        },
+        "data_description": {
+          "reminder_days": "The earliest one is your reorder date. Inside the last one you are reminded every day. Type a number to add your own.",
+          "notify_services": "Notify actions, e.g. your companion app. Leave empty for none.",
+          "clearable_notification": "Raised on the reorder date, more urgent as the pills run low, cleared once you order or refill."
+        }
+      }
+    },
+    "error": {
+      "invalid_reminder_days": "Pick at least one day between 0 and 120."
+    },
+    "abort": {
+      "already_configured": "This medication is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Schedule",
+        "description": "Step 1 of 2: how often you take it. Change the pill count on the device page or the card.",
+        "data": {
+          "pattern": "How often",
+          "pills_per_dose": "Pills per dose",
+          "pack_size": "Pills per pack"
+        },
+        "data_description": {
+          "pills_per_dose": "Use 0.5 for half a tablet."
+        }
+      },
+      "custom": {
+        "title": "Custom schedule",
+        "description": "Take N doses every M days, e.g. 3 doses every 2 days.",
+        "data": {
+          "custom_doses": "Doses (N)",
+          "custom_every_days": "Every (M) days"
+        }
+      },
+      "reminders": {
+        "title": "Reminders",
+        "description": "Step 2 of 2: when and where to remind you.",
+        "data": {
+          "reminder_days": "Remind me before running out",
+          "reminder_time": "At",
+          "notify_services": "Send to phones",
+          "persistent_notification": "Show in the Home Assistant notification drawer",
+          "clearable_notification": "Show as a clearable notification"
+        },
+        "data_description": {
+          "reminder_days": "The earliest one is your reorder date. Inside the last one you are reminded every day. Type a number to add your own.",
+          "notify_services": "Notify actions, e.g. your companion app. Leave empty for none.",
+          "clearable_notification": "Raised on the reorder date, more urgent as the pills run low, cleared once you order or refill."
+        }
+      }
+    },
+    "error": {
+      "invalid_reminder_days": "Pick at least one day between 0 and 120."
+    }
+  },
+  "selector": {
+    "pattern": {
+      "options": {
+        "once_daily": "Once a day",
+        "twice_daily": "Twice a day",
+        "three_times_daily": "Three times a day",
+        "four_times_daily": "Four times a day",
+        "every_other_day": "Every other day",
+        "every_third_day": "Every third day",
+        "twice_weekly": "Twice a week",
+        "weekly": "Once a week",
+        "custom": "Custom (N doses every M days)"
+      }
+    },
+    "reminder_days": {
+      "options": {
+        "30": "30 days before",
+        "21": "3 weeks before",
+        "14": "2 weeks before",
+        "10": "10 days before",
+        "7": "1 week before",
+        "5": "5 days before",
+        "3": "3 days before",
+        "2": "2 days before",
+        "1": "1 day before",
+        "0": "On the day it runs out"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "reorder_needed": {
+        "name": "Reorder needed"
+      }
+    },
+    "button": {
+      "add_pack": {
+        "name": "Received pack ({pack_size} pills)"
+      }
+    },
+    "calendar": {
+      "calendar": {
+        "name": "Refills"
+      }
+    },
+    "number": {
+      "pills_on_hand": {
+        "name": "Pills on hand"
+      }
+    },
+    "sensor": {
+      "days_left": {
+        "name": "Days left"
+      },
+      "run_out_date": {
+        "name": "Runs out"
+      },
+      "reorder_date": {
+        "name": "Reorder date"
+      },
+      "daily_usage": {
+        "name": "Daily usage"
+      }
+    },
+    "switch": {
+      "ordered": {
+        "name": "Refill ordered"
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_entry": {
+      "message": "No Pill Refill Reminder medication with that config entry ID."
+    },
+    "entry_not_loaded": {
+      "message": "That medication is not loaded."
+    }
+  },
+  "services": {
+    "add_pills": {
+      "name": "Add pills",
+      "description": "Add a refill (e.g. 100 new pills) to a medication's stock and stop the reminders.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Medication",
+          "description": "The medication to refill."
+        },
+        "pills": {
+          "name": "Pills",
+          "description": "Number of pills to add."
+        }
+      }
+    },
+    "set_stock": {
+      "name": "Set stock",
+      "description": "Set the exact number of pills on hand, e.g. after counting.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Medication",
+          "description": "The medication to correct."
+        },
+        "pills": {
+          "name": "Pills",
+          "description": "Pills on hand right now."
+        }
+      }
+    }
+  }
+}

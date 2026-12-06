@@ -1,0 +1,22 @@
+{
+  "domain": "pill_refill",
+  "name": "Pill Refill Reminder",
+  "after_dependencies": [
+    "clearable_notifications"
+  ],
+  "codeowners": [
+    "@poesterlin"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "persistent_notification"
+  ],
+  "documentation": "https://github.com/poesterlin/ha-chronik-calendar",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/poesterlin/ha-chronik-calendar/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}
